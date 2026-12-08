@@ -1,534 +1,583 @@
-<!DOCTYPE html>
-<html lang="en-US">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mubb Marketing Consulting Group - AI-Powered Growth Marketing Consulting. We transform data into actionable insights to drive your exponential growth.">
-    <title>Mubb Marketing Consulting Group | AI-Powered Growth Marketing</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUBB Group | Profit-first growth for DTC brands</title>
+<meta name="description" content="MUBB Group: profit-first growth for DTC and Shopify brands. Experienced growth specialists plus an AI operating layer, measured on contribution margin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one 1160px column. Dark hero (thesis + "who's on your account"), sourced stat bar, client band,
+   offers, approach (margin ledger), dark ops band, process, fit/FAQ, book. */
+:root {
+  --paper: #F4F6F3;
+  --panel: #FFFFFF;
+  --ink: #10231F;
+  --muted: #55655E;
+  --line: #D6DDD8;
+  --accent: #C96F1C;
+  --accent-soft: #F6E3CF;
+  --deep: #0F3A33;
+  --deep-2: #134740;
+  --deep-ink: #EAF2EF;
+  --deep-muted: #A6C1B9;
+  --deep-line: rgba(234, 242, 239, 0.16);
+  --good: #1E7A55;
+  --bad: #B23A2E;
+  --f-display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0C1513; --panel: #12201C; --ink: #E7EEEB; --muted: #9DB0A9; --line: #233631;
+    --accent: #EE9A48; --accent-soft: #3A2814; --deep: #08231E; --deep-2: #0D2E28; --deep-ink: #E7EEEB; --deep-muted: #93B1A8;
+    --deep-line: rgba(231, 238, 235, 0.14);
+    --good: #4CC08E; --bad: #F07A6C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0C1513; --panel: #12201C; --ink: #E7EEEB; --muted: #9DB0A9; --line: #233631;
+  --accent: #EE9A48; --accent-soft: #3A2814; --deep: #08231E; --deep-2: #0D2E28; --deep-ink: #E7EEEB; --deep-muted: #93B1A8;
+  --deep-line: rgba(231, 238, 235, 0.14);
+  --good: #4CC08E; --bad: #F07A6C;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.06; letter-spacing: -0.018em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.5rem, 5.8vw, 4.5rem); font-weight: 700; }
+h2 { font-size: clamp(1.85rem, 3.4vw, 2.7rem); font-weight: 700; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
+section { padding-block: clamp(64px, 9vw, 112px); }
+.tight-top { padding-top: 0; }
+.sec-head { display: grid; gap: 14px; margin-bottom: 44px; max-width: 780px; }
+.sec-head.split { max-width: none; grid-template-columns: 1fr auto; align-items: end; }
+@media (max-width: 760px) { .sec-head.split { grid-template-columns: 1fr; } }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.muted { color: var(--muted); }
+
+/* nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--deep); }
+header.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--deep); color: var(--deep-ink); border-bottom: 1px solid var(--deep-line); }
+header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 14px; }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.brand b { font-family: var(--f-display); font-size: 1.45rem; letter-spacing: 0.05em; }
+.brand span { font-family: var(--f-mono); font-size: 0.72rem; color: var(--deep-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.navlinks { display: flex; gap: 26px; font-size: 0.95rem; }
+.navlinks a { text-decoration: none; color: var(--deep-muted); }
+.navlinks a:hover { color: var(--deep-ink); }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 0.98rem var(--f-body); text-decoration: none; border-radius: 8px; padding: 13px 22px; border: 1.5px solid var(--ink); cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-line { background: transparent; color: var(--deep-ink); border-color: var(--deep-line); }
+.btn-sm { padding: 9px 16px; font-size: 0.9rem; }
+@media (max-width: 860px) { .navlinks { display: none; } }
+@media (max-width: 420px) { .brand span { display: none; } }
+
+/* hero */
+.hero { background: var(--deep); color: var(--deep-ink); padding-block: clamp(56px, 8vw, 104px); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--deep-line) 1px, transparent 1px); background-size: 100% 44px; opacity: .35; pointer-events: none; mask-image: linear-gradient(90deg, transparent, #000 60%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); }
+.hero .wrap { position: relative; z-index: 1; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+@media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
+.hero-copy { display: grid; gap: 22px; min-width: 0; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lede { color: var(--deep-muted); }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.qual { font-family: var(--f-mono); font-size: 0.82rem; color: var(--deep-muted); }
+
+.roster { background: var(--deep-2); border: 1px solid var(--deep-line); border-radius: 14px; padding: 24px; display: grid; gap: 18px; min-width: 0; }
+.roster h3 { font-size: 1.05rem; color: var(--deep-ink); }
+.roster-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 460px) { .roster-cols { grid-template-columns: 1fr; } }
+.roster-col { display: grid; gap: 8px; align-content: start; }
+.roster-col .lbl { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--deep-muted); }
+.chip { border: 1px solid var(--deep-line); border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; color: var(--deep-muted); }
+.chip small { display: block; font-family: var(--f-mono); font-size: 0.72rem; opacity: .8; }
+.chip.lead { border-color: var(--accent); color: var(--deep-ink); background: rgba(201, 111, 28, 0.12); }
+.chip.ai { border-style: dashed; color: var(--deep-ink); }
+.roster-foot { font-size: 0.9rem; color: var(--deep-muted); border-top: 1px solid var(--deep-line); padding-top: 14px; }
+
+/* stat bar */
+.stats { border-bottom: 1px solid var(--line); background: var(--panel); }
+.stats .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .stats .wrap { grid-template-columns: 1fr; } }
+.stat { padding: 28px 20px 26px 0; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
+@media (max-width: 760px) { .stat + .stat { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } }
+.stat b { font-family: var(--f-display); font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.95rem; }
+.stat small { font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.04em; }
+
+/* client band */
+.band-names { padding-block: 26px; border-bottom: 1px solid var(--line); }
+.band-names .wrap { display: grid; grid-template-columns: auto 1fr; gap: 14px 32px; align-items: center; }
+@media (max-width: 700px) { .band-names .wrap { grid-template-columns: 1fr; } }
+.strip-label { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.names { display: flex; flex-wrap: wrap; gap: 10px 30px; font-family: var(--f-display); font-size: 1.15rem; font-weight: 600; opacity: .85; align-items: center; }
+
+/* problems */
+.problems { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--line); }
+.problem { padding: 24px 24px 24px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; min-width: 0; align-content: start; }
+.problem h3 { font-size: 1.15rem; }
+.problem p { color: var(--muted); font-size: 0.98rem; }
+
+/* offers */
+.offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 960px) { .offers { grid-template-columns: 1fr; } }
+.offer { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.offer.start { border: 2px solid var(--ink); }
+.offer-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.terms { font-family: var(--f-mono); font-size: 0.82rem; color: var(--muted); }
+.badge { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 3px 10px; font-weight: 500; }
+.offer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 0.95rem; color: var(--muted); }
+.offer li { padding-left: 22px; position: relative; }
+.offer li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 2px; background: var(--accent); }
+.price { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: 0.9rem; }
+/* approach */
+.approach { display: grid; grid-template-columns: 1fr 0.9fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
+@media (max-width: 900px) { .approach { grid-template-columns: 1fr; } }
+.principles { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.principle { display: grid; grid-template-columns: 2.2rem 1fr; gap: 12px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.principle .k { font-family: var(--f-mono); color: var(--accent); font-size: 0.85rem; padding-top: 3px; }
+.principle h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.principle p { color: var(--muted); font-size: 0.97rem; }
+.ledger { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: 0 18px 40px -28px rgba(16,35,31,.45); min-width: 0; }
+.ledger-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.ledger-head strong { font-family: var(--f-display); font-size: 1.1rem; }
+.tag { font-family: var(--f-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.ledger table { width: 100%; border-collapse: collapse; font-family: var(--f-mono); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.ledger td { padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.ledger td:last-child { text-align: right; }
+.ledger tr.platform td { color: var(--good); }
+.ledger tr.total td { border-bottom: 0; border-top: 2px solid var(--ink); font-weight: 500; padding-top: 12px; }
+.ledger tr.total td:last-child { color: var(--accent); font-size: 1.1rem; }
+.ledger .neg { color: var(--bad); }
+.ledger-foot { margin-top: 14px; font-size: 0.92rem; color: var(--muted); }
+.ledger-foot b { color: var(--ink); }
+
+/* ops band */
+.dark { background: var(--deep); color: var(--deep-ink); }
+.dark .lede { color: var(--deep-muted); }
+.ops-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
+@media (max-width: 900px) { .ops-grid { grid-template-columns: 1fr; } }
+.ops-list { display: grid; gap: 18px; margin-top: 28px; }
+.ops-list div { display: grid; gap: 4px; padding-left: 16px; border-left: 2px solid var(--accent); }
+.ops-list b { font-family: var(--f-display); font-size: 1.1rem; font-weight: 600; }
+.ops-list span { color: var(--deep-muted); font-size: 0.96rem; }
+.console { background: rgba(0,0,0,.28); border: 1px solid var(--deep-line); border-radius: 12px; padding: 20px; font-family: var(--f-mono); font-size: 0.85rem; line-height: 1.7; overflow-x: auto; min-width: 0; margin: 0; color: var(--deep-ink); }
+.console .t { color: var(--deep-muted); }
+.console .flag { color: var(--accent); }
+.console .ok { color: #7FD3AE; }
+.console-cap { margin-top: 10px; font-family: var(--f-mono); font-size: 0.75rem; color: var(--deep-muted); }
+
+/* process */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+.step { display: grid; gap: 10px; padding-top: 20px; border-top: 2px solid var(--ink); min-width: 0; align-content: start; }
+.step-n { font-family: var(--f-mono); font-size: 0.8rem; color: var(--accent); }
+.step p { color: var(--muted); font-size: 0.98rem; }
+.step .when { font-family: var(--f-mono); font-size: 0.8rem; }
+
+
+/* fit + faq */
+.fit { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 760px) { .fit { grid-template-columns: 1fr; } }
+.fit > div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; display: grid; gap: 12px; align-content: start; }
+.fit ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted); }
+.fit h3 .mark { font-family: var(--f-mono); margin-right: 8px; }
+.fit .yes .mark { color: var(--good); }
+.fit .no .mark { color: var(--bad); }
+.faq { margin-top: 56px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); padding-block: 18px; }
+.faq summary { cursor: pointer; font-family: var(--f-display); font-size: 1.15rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--f-mono); color: var(--accent); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin-top: 10px; color: var(--muted); max-width: 72ch; }
+
+/* book */
+.book { background: var(--panel); border-top: 1px solid var(--line); }
+.book-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
+@media (max-width: 900px) { .book-grid { grid-template-columns: 1fr; } }
+.book-copy { display: grid; gap: 18px; min-width: 0; }
+.book-copy ul { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 6px; }
+.contact { font-family: var(--f-mono); font-size: 0.88rem; color: var(--muted); display: grid; gap: 4px; }
+form { display: grid; gap: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px; min-width: 0; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
+label { display: grid; gap: 6px; font-size: 0.88rem; font-weight: 500; }
+input, select, textarea { font: 400 1rem var(--f-body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; width: 100%; }
+textarea { min-height: 92px; resize: vertical; }
+.form-note { font-size: 0.85rem; color: var(--muted); }
+.form-msg { font-size: 0.92rem; }
+
+/* footer */
+footer { background: var(--deep); color: var(--deep-muted); padding-block: 48px 32px; font-size: 0.9rem; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 28px; }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+.foot-grid b { font-family: var(--f-display); color: var(--deep-ink); font-size: 1.3rem; letter-spacing: 0.05em; }
+.foot-grid h4 { margin: 0 0 10px; font: 500 0.74rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--deep-ink); }
+.foot-grid a { display: block; text-decoration: none; padding-block: 3px; }
+.foot-grid a:hover { color: var(--deep-ink); }
+.foot-bottom { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--deep-line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; }
+</style>
+
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-content">
-                <div class="logo">
-                    <span class="logo-icon">◆</span>
-                    <span class="logo-text">Mubb</span>
-                </div>
-                <ul class="nav-links">
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#approach">Our Approach</a></li>
-                    <li><a href="#insights">Insights</a></li>
-                    <li><a href="#contact" class="btn-nav">Contact Us</a></li>
-                </ul>
-                <button class="mobile-menu-btn" aria-label="Menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="MUBB Group home"><b>MUBB</b><span>Group</span></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#approach">Approach</a>
+      <a href="#how">How it works</a>
     </nav>
+    <a class="btn btn-accent btn-sm" href="#book">Book a call</a>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-visual">
-                    <div class="animated-icon">
-                        <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#E97451;stop-opacity:1" />
-                                    <stop offset="100%" style="stop-color:#D65A3A;stop-opacity:1" />
-                                </linearGradient>
-                                <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#F39575;stop-opacity:0.8" />
-                                    <stop offset="100%" style="stop-color:#E97451;stop-opacity:0.8" />
-                                </linearGradient>
-                            </defs>
-                            <!-- Outer diamond -->
-                            <path class="icon-shape outer" d="M 100 20 L 180 100 L 100 180 L 20 100 Z" fill="url(#gradient1)" />
-                            <!-- Inner diamond -->
-                            <path class="icon-shape inner" d="M 100 50 L 150 100 L 100 150 L 50 100 Z" fill="url(#gradient2)" />
-                            <!-- Center dot -->
-                            <circle class="icon-center" cx="100" cy="100" r="8" fill="#fff" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="hero-text">
-                    <h1 class="hero-title">
-                        Transform data into
-                        <span class="highlight">exponential growth</span>
-                    </h1>
-                    <p class="hero-subtitle">
-                        We are experts in data structuring and AI applied to growth marketing.
-                        We extract deep insights that drive real and measurable results.
-                    </p>
-                    <div class="hero-cta">
-                        <button class="btn-primary" onclick="scrollToContact()">
-                            Schedule a Free Consultation
-                        </button>
-                        <a href="#approach" class="btn-secondary">
-                            Learn Our Methodology
-                        </a>
-                    </div>
-                    <div class="hero-stats">
-                        <div class="stat">
-                            <div class="stat-number">300%</div>
-                            <div class="stat-label">Average client growth</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-number">98%</div>
-                            <div class="stat-label">Project success rate</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-number">50+</div>
-                            <div class="stat-label">AI projects completed</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Profit-first growth for DTC &amp; Shopify brands</span>
+        <h1>Growth that shows up in your P&amp;L. <em>Not just in the ad dashboard.</em></h1>
+        <p class="lede">MUBB brings experienced specialists in paid media, CRM and analytics, backed by an AI operating layer. Every budget, bid and campaign decision is measured on contribution margin, not platform ROAS.</p>
+        <div class="cta-row">
+          <a class="btn btn-accent" href="#book">Book a 30-min growth call</a>
+          <a class="btn btn-line" href="#approach">See how we work</a>
         </div>
-    </section>
+        <p class="qual">For brands doing $2M+ a year online · Google, Meta, Klaviyo, Shopify</p>
+      </div>
 
-    <!-- Data Structuring Section -->
-    <section class="data-structuring" id="approach">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Data Structuring: The Foundation of Success</h2>
-                <p class="section-subtitle">
-                    Poorly structured data is the biggest obstacle for AI marketing projects.
-                    Our methodology ensures your data is ready to generate actionable insights.
-                </p>
-            </div>
-
-            <div class="process-grid">
-                <div class="process-card">
-                    <div class="process-icon">📊</div>
-                    <h3>Data Audit</h3>
-                    <p>Complete analysis of the quality, integrity, and structure of your marketing data.</p>
-                </div>
-                <div class="process-card">
-                    <div class="process-icon">🔧</div>
-                    <h3>Intelligent Structuring</h3>
-                    <p>Data organization and cleaning following best practices for AI models.</p>
-                </div>
-                <div class="process-card">
-                    <div class="process-icon">🤖</div>
-                    <h3>AI Integration</h3>
-                    <p>Implementation of machine learning models optimized for your growth objectives.</p>
-                </div>
-                <div class="process-card">
-                    <div class="process-icon">📈</div>
-                    <h3>Predictive Analysis</h3>
-                    <p>Forecasting behaviors and trends for data-driven strategic decisions.</p>
-                </div>
-                <div class="process-card">
-                    <div class="process-icon">💡</div>
-                    <h3>Insight Extraction</h3>
-                    <p>Identification of hidden patterns and growth opportunities in your data.</p>
-                </div>
-                <div class="process-card">
-                    <div class="process-icon">🎯</div>
-                    <h3>Continuous Optimization</h3>
-                    <p>Constant monitoring and adjustments to maximize ROI and performance.</p>
-                </div>
-            </div>
+      <aside class="roster" aria-label="Who works on your account">
+        <h3>Who's actually on your account</h3>
+        <div class="roster-cols">
+          <div class="roster-col">
+            <span class="lbl">Typical agency</span>
+            <div class="chip">Strategist<small>on the sales call</small></div>
+            <div class="chip">Account manager<small>runs the weekly call</small></div>
+            <div class="chip">Media buyer<small>2–3 years in</small></div>
+            <div class="chip">Analyst<small>builds the deck</small></div>
+          </div>
+          <div class="roster-col">
+            <span class="lbl">MUBB</span>
+            <div class="chip lead">Experienced specialists<small>paid media, CRM, analytics, every decision</small></div>
+            <div class="chip ai">AI operating layer<small>monitoring, QA, reporting, daily</small></div>
+          </div>
         </div>
-    </section>
+        <p class="roster-foot">The people on the call are the people in your accounts.</p>
+      </aside>
+    </div>
+  </section>
 
-    <!-- Services Section -->
-    <section class="services" id="services">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Our Services</h2>
-                <p class="section-subtitle">
-                    Complete growth marketing solutions powered by AI and structured data
-                </p>
-            </div>
+  <div class="stats" aria-label="MUBB at a glance">
+    <div class="wrap">
+      <div class="stat"><b>2018</b><span>serving food, restaurant and DTC brands since</span><small>MUBB Group</small></div>
+      <div class="stat"><b>US + BR</b><span>two markets, run in English or Portuguese</span><small>One team, both time zones</small></div>
+      <div class="stat"><b>Margin</b><span>the KPI on every account, not ROAS</span><small>Reported in your P&amp;L terms</small></div>
+    </div>
+  </div>
 
-            <div class="services-grid">
-                <div class="service-card featured">
-                    <div class="service-badge">Most Popular</div>
-                    <h3>AI-Powered Growth Marketing</h3>
-                    <p class="service-description">
-                        Accelerated growth strategies using machine learning for
-                        segmentation, personalization, and campaign optimization.
-                    </p>
-                    <ul class="service-features">
-                        <li>Predictive audience segmentation</li>
-                        <li>AI-powered personalization at scale</li>
-                        <li>Automated campaign optimization</li>
-                        <li>Lifetime value (LTV) analysis</li>
-                        <li>Churn prediction and retention</li>
-                    </ul>
-                </div>
+  <div class="band-names">
+    <div class="wrap">
+      <span class="strip-label">Who we work with</span>
+      <div class="names">
+        <span>Restaurant groups</span>
+        <span>Food &amp; bakery brands</span>
+        <span>DTC &amp; Shopify stores</span>
+        <span>US &amp; Brazil</span>
+      </div>
+    </div>
+  </div>
 
-                <div class="service-card">
-                    <h3>Data Engineering & Analytics</h3>
-                    <p class="service-description">
-                        Robust data infrastructure and analytics for decisions based on real insights.
-                    </p>
-                    <ul class="service-features">
-                        <li>Automated data pipeline</li>
-                        <li>Real-time interactive dashboards</li>
-                        <li>Optimized data warehouse</li>
-                        <li>Multi-platform integration</li>
-                        <li>Data governance</li>
-                    </ul>
-                </div>
+  <section id="problems">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Where growth stalls</span>
+        <h2>You've likely outgrown the agency model if this sounds familiar.</h2>
+      </div>
+      <div class="problems">
+        <div class="problem"><h3>ROAS is up. Profit isn't.</h3><p>Bidding to one blended target hides which products lose money on every sale.</p></div>
+        <div class="problem"><h3>Tracking broke and nobody owns it.</h3><p>A replatform or consent change quietly cut the signal Smart Bidding depends on.</p></div>
+        <div class="problem"><h3>Your feed is one big campaign.</h3><p>Thousands of SKUs, no structure around what actually earns.</p></div>
+        <div class="problem"><h3>Senior on the pitch, junior on the account.</h3><p>The person who sold the work isn't the one doing it.</p></div>
+      </div>
+    </div>
+  </section>
 
-                <div class="service-card">
-                    <h3>Customer Intelligence</h3>
-                    <p class="service-description">
-                        Deep customer understanding through advanced behavior and preference analysis.
-                    </p>
-                    <ul class="service-features">
-                        <li>Customer journey analysis</li>
-                        <li>Purchase propensity modeling</li>
-                        <li>Personalized recommendations</li>
-                        <li>Sentiment analysis</li>
-                        <li>AI-driven persona mapping</li>
-                    </ul>
-                </div>
+  <section id="services" class="tight-top">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Services</span>
+        <h2>Three ways to work together.</h2>
+        <p class="lede">Most clients start with the Diagnostic. It shows where the money is before either side commits to more.</p>
+      </div>
+      <div class="offers">
+        <article class="offer start">
+          <div class="offer-top"><span class="terms">3 weeks · fixed fee</span><span class="badge">Start here</span></div>
+          <h3>Growth Diagnostic</h3>
+          <p>Find where margin leaks before you spend more.</p>
+          <ul>
+            <li>Google and Meta account and feed audit</li>
+            <li>Tracking and conversion-signal check (GA4, server-side, consent)</li>
+            <li>Contribution margin by channel and product</li>
+            <li>Lifecycle and CRM gaps in Klaviyo</li>
+            <li>A 90-day plan, each item sized in dollars</li>
+          </ul>
+          <div class="price">Fixed fee, scoped on the call</div>
+        </article>
 
-                <div class="service-card">
-                    <h3>Performance Optimization</h3>
-                    <p class="service-description">
-                        ROI maximization through testing, experimentation, and continuous optimization.
-                    </p>
-                    <ul class="service-features">
-                        <li>A/B testing and experimentation</li>
-                        <li>Conversion funnel optimization</li>
-                        <li>Attribution modeling</li>
-                        <li>AI-driven budget allocation</li>
-                        <li>Performance forecasting</li>
-                    </ul>
-                </div>
-            </div>
+        <article class="offer">
+          <div class="offer-top"><span class="terms">Monthly</span></div>
+          <h3>Paid Media &amp; Feed Management</h3>
+          <p>Paid acquisition run to profit, not to the platform's number.</p>
+          <ul>
+            <li>Google Shopping, PMax, Search, YouTube and Meta</li>
+            <li>Feed architecture and SKU performance tiers</li>
+            <li>tROAS targets set from contribution margin</li>
+            <li>Brand search reported apart, never counted as growth</li>
+            <li>A change log with the reason behind every move</li>
+          </ul>
+          <div class="price">Monthly retainer, scoped on the call</div>
+        </article>
+
+        <article class="offer">
+          <div class="offer-top"><span class="terms">6–8 weeks, then optional monthly</span></div>
+          <h3>Lifecycle &amp; CRM Build</h3>
+          <p>Turn first orders into repeat revenue without training customers to wait for discounts.</p>
+          <ul>
+            <li>Core Klaviyo flows: welcome, browse, cart, post-purchase, winback</li>
+            <li>Segments by margin group and customer value</li>
+            <li>Offer logic that protects margin</li>
+            <li>Holdout tests to prove what's incremental</li>
+          </ul>
+          <div class="price">Project fee, scoped on the call</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach" class="tight-top">
+    <div class="wrap approach">
+      <div>
+        <div class="sec-head" style="margin-bottom: 28px;">
+          <span class="eyebrow">Approach</span>
+          <h2>Three rules every account runs on.</h2>
         </div>
-    </section>
-
-    <!-- Platform Expertise Section -->
-    <section class="platform-expertise">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Platform Specialists</h2>
-                <p class="section-subtitle">
-                    Master-level expertise in the platforms that drive modern e-commerce and digital advertising
-                </p>
-            </div>
-            <div class="platforms-grid">
-                <div class="platform-card">
-                    <div class="platform-icon">🛍️</div>
-                    <h3>Shopify</h3>
-                    <p>E-commerce optimization, conversion rate improvement, and data-driven store growth strategies</p>
-                </div>
-                <div class="platform-card">
-                    <div class="platform-icon">🎯</div>
-                    <h3>Google Ads</h3>
-                    <p>Search, Display, Shopping, and YouTube campaigns with AI-powered bidding and optimization</p>
-                </div>
-                <div class="platform-card">
-                    <div class="platform-icon">📱</div>
-                    <h3>Meta Ads</h3>
-                    <p>Facebook & Instagram advertising with advanced audience targeting and creative optimization</p>
-                </div>
-                <div class="platform-card">
-                    <div class="platform-icon">🎵</div>
-                    <h3>TikTok Ads</h3>
-                    <p>Viral-driven campaigns, Gen-Z targeting, and creative strategies for maximum engagement</p>
-                </div>
-            </div>
+        <div class="principles">
+          <div class="principle"><span class="k">01</span><div><h3>Margin is the scoreboard</h3><p>Targets come from contribution margin per order, not the ROAS the platform reports.</p></div></div>
+          <div class="principle"><span class="k">02</span><div><h3>Incremental beats attributed</h3><p>Holdouts and geo tests decide where new money goes. Last-click is a hint, not a verdict.</p></div></div>
+          <div class="principle"><span class="k">03</span><div><h3>Every change has a reason on file</h3><p>Budget, bid and structure changes are logged with why, and checked against what happened.</p></div></div>
         </div>
-    </section>
+      </div>
+      <aside class="ledger" aria-label="Illustrative margin math for one order">
+        <div class="ledger-head"><strong>One $100 order</strong><span class="tag">Illustrative</span></div>
+        <table>
+          <tbody>
+            <tr class="platform"><td>Platform-reported ROAS</td><td>4.0x</td></tr>
+            <tr><td>Revenue</td><td>$100.00</td></tr>
+            <tr><td>Ad cost</td><td class="neg">−$25.00</td></tr>
+            <tr><td>Product cost (55%)</td><td class="neg">−$55.00</td></tr>
+            <tr><td>Shipping, fees, discount</td><td class="neg">−$12.00</td></tr>
+            <tr class="total"><td>Contribution</td><td>$8.00</td></tr>
+          </tbody>
+        </table>
+        <p class="ledger-foot">The dashboard says 4.0x. The business keeps <b>8 cents on the dollar</b>. That gap is where we start.</p>
+      </aside>
+    </div>
+  </section>
 
-    <!-- Insights Section -->
-    <section class="insights-section" id="insights">
-        <div class="container">
-            <div class="insights-content">
-                <div class="insights-text">
-                    <h2 class="insights-title">Insights That Drive Results</h2>
-                    <p class="insights-description">
-                        Our expertise in data structuring allows us to extract insights that others can't see.
-                        We transform massive data volumes into clear and actionable recommendations.
-                    </p>
-                    <div class="insights-features">
-                        <div class="insight-item">
-                            <div class="insight-icon">🎯</div>
-                            <div>
-                                <h4>Precision Targeting</h4>
-                                <p>Identify exactly who your most valuable customers are and how to reach them.</p>
-                            </div>
-                        </div>
-                        <div class="insight-item">
-                            <div class="insight-icon">⚡</div>
-                            <div>
-                                <h4>Real-time Intelligence</h4>
-                                <p>Real-time dashboards and alerts for agile and informed decisions.</p>
-                            </div>
-                        </div>
-                        <div class="insight-item">
-                            <div class="insight-icon">🔮</div>
-                            <div>
-                                <h4>Predictive Analytics</h4>
-                                <p>Anticipate trends and behaviors before your competition.</p>
-                            </div>
-                        </div>
-                        <div class="insight-item">
-                            <div class="insight-icon">💎</div>
-                            <div>
-                                <h4>Hidden Opportunities</h4>
-                                <p>Discover growth opportunities hidden in your data.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <section class="dark" id="ops">
+    <div class="wrap ops-grid">
+      <div>
+        <span class="eyebrow">The operating layer</span>
+        <h2 style="margin-top: 14px;">Expert judgment. Agent-speed operations.</h2>
+        <p class="lede" style="margin-top: 16px;">Every account runs on an AI operating layer that MUBB built and runs. Agents watch the numbers daily and draft the reporting. An experienced strategist signs off every call.</p>
+        <div class="ops-list">
+          <div><b>Daily anomaly checks</b><span>Spend, CPC, conversion signal and feed health, flagged before they cost a week.</span></div>
+          <div><b>Reporting that writes itself</b><span>GA4, BigQuery, Google and Meta in one weekly read. Time goes to decisions.</span></div>
+          <div><b>A decision log you can audit</b><span>Every budget and bid change, with the reason and the result.</span></div>
         </div>
-    </section>
+      </div>
+      <div>
+<pre class="console" aria-label="Sample daily alert feed"><span class="t">07:58</span> pull  google_ads, meta, ga4, shopify      <span class="ok">ok</span>
+<span class="t">08:01</span> check spend pacing vs plan              <span class="ok">ok</span>
+<span class="t">08:02</span> <span class="flag">flag</span>  Shopping CPC +38% vs 7-day avg
+       campaign: Bestsellers · since 21:00
+<span class="t">08:02</span> <span class="flag">flag</span>  purchase tag fired 0x on /checkout
+       last seen 23:41 · likely theme deploy
+<span class="t">08:03</span> draft brief → strategist review
+<span class="t">08:40</span> decision: hold budget, fix tag first   <span class="ok">logged</span></pre>
+        <p class="console-cap">Sample alert feed. Not client data.</p>
+      </div>
+    </div>
+  </section>
 
-    <!-- Why Choose Us Section -->
-    <section class="why-choose">
-        <div class="container">
-            <h2 class="section-title">Why Choose Mubb?</h2>
-            <div class="why-grid">
-                <div class="why-card">
-                    <h3>🎓 Proven Expertise</h3>
-                    <p>Team with years of experience in data science, AI, and growth marketing at leading companies.</p>
-                </div>
-                <div class="why-card">
-                    <h3>🔬 Scientific Methodology</h3>
-                    <p>Approach based on experimentation, testing, and rigorous statistical validation.</p>
-                </div>
-                <div class="why-card">
-                    <h3>🚀 Fast Results</h3>
-                    <p>Agile framework that delivers value from the first weeks of the project.</p>
-                </div>
-                <div class="why-card">
-                    <h3>🤝 Strategic Partnership</h3>
-                    <p>We're not just consultants, we're partners invested in your success.</p>
-                </div>
-            </div>
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">How it works</span>
+        <h2>From first call to a plan you can act on.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-n">Step 1</span><h3>Growth call</h3><span class="when">30 minutes</span><p>Bring your last 90 days of ad spend and revenue. You leave with three priorities, whether or not we work together.</p></div>
+        <div class="step"><span class="step-n">Step 2</span><h3>Diagnostic</h3><span class="when">3 weeks</span><p>Read-only access to your ad accounts, analytics and Shopify. You get a sized 90-day plan and a walkthrough.</p></div>
+        <div class="step"><span class="step-n">Step 3</span><h3>Run and scale</h3><span class="when">Monthly</span><p>We run the plan in your accounts. Weekly decisions, a monthly business review, numbers tied back to margin.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="fit" class="tight-top">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Fit</span>
+        <h2>Who this is for.</h2>
+      </div>
+      <div class="fit">
+        <div class="yes">
+          <h3><span class="mark">✓</span>Good fit</h3>
+          <ul>
+            <li>DTC and Shopify brands doing $2M+ in annual online revenue</li>
+            <li>Spending $15k+ a month on Google and Meta</li>
+            <li>Food and restaurant brands that sell online</li>
+            <li>Founders who want experienced specialists on the account, not juniors</li>
+          </ul>
         </div>
-    </section>
-
-    <!-- Clients & Partners Section -->
-    <section class="clients-partners">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Trusted by Industry Leaders</h2>
-                <p class="section-subtitle">
-                    We've helped leading brands achieve remarkable growth through data-driven strategies
-                </p>
-            </div>
-            <div class="clients-grid">
-                <a href="https://fogodechao.com.br/" target="_blank" rel="noopener" class="client-card">
-                    <div class="client-logo">
-                        <img src="https://logo.clearbit.com/fogodechao.com.br" alt="Fogo de Chão" class="client-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <span class="client-name client-fallback">Fogo de Chão</span>
-                    </div>
-                    <p class="client-description">Brazilian Steakhouse Chain</p>
-                </a>
-                <a href="https://www.padocabakery.com/" target="_blank" rel="noopener" class="client-card">
-                    <div class="client-logo">
-                        <img src="https://logo.clearbit.com/padocabakery.com" alt="Padoca Bakery" class="client-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <span class="client-name client-fallback">Padoca Bakery</span>
-                    </div>
-                    <p class="client-description">Artisan Bakery & Café</p>
-                </a>
-                <a href="https://www.eattap.co/" target="_blank" rel="noopener" class="client-card">
-                    <div class="client-logo">
-                        <img src="https://logo.clearbit.com/eattap.co" alt="Tap" class="client-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <span class="client-name client-fallback">Tap</span>
-                    </div>
-                    <p class="client-description">Restaurant Technology Platform</p>
-                </a>
-                <a href="https://www.droptopsocial.com/" target="_blank" rel="noopener" class="client-card">
-                    <div class="client-logo">
-                        <img src="https://logo.clearbit.com/droptopsocial.com" alt="Droptop Social" class="client-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <span class="client-name client-fallback">Droptop Social</span>
-                    </div>
-                    <p class="client-description">Entertainment & Social Venue</p>
-                </a>
-                <a href="https://www.seara.com.br/" target="_blank" rel="noopener" class="client-card">
-                    <div class="client-logo">
-                        <img src="https://logo.clearbit.com/seara.com.br" alt="Seara" class="client-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <span class="client-name client-fallback">Seara</span>
-                    </div>
-                    <p class="client-description">Leading Food & Protein Brand</p>
-                </a>
-                <a href="https://injoytravel.com.br/" target="_blank" rel="noopener" class="client-card">
-                    <div class="client-logo">
-                        <img src="https://logo.clearbit.com/injoytravel.com.br" alt="Injoy Travel" class="client-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <span class="client-name client-fallback">Injoy Travel</span>
-                    </div>
-                    <p class="client-description">Luxury Travel Agency</p>
-                </a>
-                <a href="https://www.oticabacana.com.br/" target="_blank" rel="noopener" class="client-card">
-                    <div class="client-logo">
-                        <img src="https://logo.clearbit.com/oticabacana.com.br" alt="Ótica Bacana" class="client-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <span class="client-name client-fallback">Ótica Bacana</span>
-                    </div>
-                    <p class="client-description">Premium Eyewear Retailer</p>
-                </a>
-                <a href="https://simplex.live" target="_blank" rel="noopener" class="client-card">
-                    <div class="client-logo">
-                        <img src="https://logo.clearbit.com/simplex.live" alt="Simplex" class="client-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <span class="client-name client-fallback">Simplex</span>
-                    </div>
-                    <p class="client-description">MarTech & SEO Consulting</p>
-                </a>
-            </div>
+        <div class="no">
+          <h3><span class="mark">✕</span>Not a fit</h3>
+          <ul>
+            <li>Pre-launch brands with no sales data yet</li>
+            <li>Buyers shopping for the lowest media-management fee</li>
+            <li>B2B lead generation</li>
+          </ul>
         </div>
-    </section>
+      </div>
 
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h2 class="contact-title">Let's Transform Your Data into Growth</h2>
-                    <p class="contact-description">
-                        Schedule a free consultation and discover how we can structure your data
-                        and implement AI to accelerate your growth.
-                    </p>
-                    <div class="contact-benefits">
-                        <div class="benefit">
-                            <span class="benefit-icon">✓</span>
-                            <span>Free 30-minute initial consultation</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-icon">✓</span>
-                            <span>Preliminary data analysis</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-icon">✓</span>
-                            <span>Personalized implementation roadmap</span>
-                        </div>
-                        <div class="benefit">
-                            <span class="benefit-icon">✓</span>
-                            <span>ROI estimate and timeline</span>
-                        </div>
-                    </div>
-                </div>
+      <div class="faq">
+        <details><summary>How is this different from a larger agency?</summary><p>You work with experienced specialists who do both the strategy and the hands-on work. The AI layer covers the monitoring and reporting a junior team usually handles.</p></details>
+        <details><summary>We already have an agency. Can you help?</summary><p>Yes. The Diagnostic works as an independent second opinion, and we can advise alongside your current team.</p></details>
+        <details><summary>Who owns the accounts and data?</summary><p>You do. Everything runs in your own ad accounts, GA4, Shopify and Klaviyo. If we stop working together, nothing moves.</p></details>
+        <details><summary>Is there a minimum contract?</summary><p>The Diagnostic is a one-off project. Monthly work has a 3-month minimum, then runs month to month.</p></details>
+        <details><summary>Do you make ad creative?</summary><p>We write the strategy, briefs and testing plan. Production runs through your team or our creative partners.</p></details>
+        <details><summary>Do you work with brands in Brazil?</summary><p>Yes. MUBB works with brands in the US and Brazil, in English or Portuguese.</p></details>
+      </div>
+    </div>
+  </section>
 
-                <div class="contact-form-wrapper">
-                    <form class="contact-form" id="leadForm">
-                        <div class="form-group">
-                            <label for="name">Full Name *</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">Business Email *</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="company">Company *</label>
-                            <input type="text" id="company" name="company" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="phone">Phone</label>
-                            <input type="tel" id="phone" name="phone">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="challenge">What's your biggest growth marketing challenge?</label>
-                            <textarea id="challenge" name="challenge" rows="4"></textarea>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="revenue">Annual Revenue</label>
-                            <select id="revenue" name="revenue">
-                                <option value="">Select...</option>
-                                <option value="<500K">Less than $500K</option>
-                                <option value="500K-2M">$500K - $2M</option>
-                                <option value="2M-10M">$2M - $10M</option>
-                                <option value="10M-50M">$10M - $50M</option>
-                                <option value=">50M">More than $50M</option>
-                            </select>
-                        </div>
-
-                        <button type="submit" class="btn-primary btn-submit">
-                            Schedule Free Consultation
-                        </button>
-
-                        <p class="form-privacy">
-                            By submitting, you agree to our privacy policy.
-                            Your data is secure and will never be shared.
-                        </p>
-                    </form>
-
-                    <div class="form-success" id="formSuccess" style="display: none;">
-                        <div class="success-icon">✓</div>
-                        <h3>Thank you for your interest!</h3>
-                        <p>We'll contact you within 24 hours to schedule your free consultation.</p>
-                    </div>
-                </div>
-            </div>
+  <section class="book" id="book">
+    <div class="wrap book-grid">
+      <div class="book-copy">
+        <span class="eyebrow">Book a call</span>
+        <h2>Want three priorities you can act on next week?</h2>
+        <p class="lede">30 minutes, live in your numbers. No pitch deck. If it's a fit, you'll get a time within 1 business day.</p>
+        <ul>
+          <li>Bring last 90 days of spend and revenue, or a screenshot</li>
+          <li>We look at the account together</li>
+          <li>You leave with three things to fix first</li>
+        </ul>
+        <div class="contact">
+          <span>diogominucio@mubbgroup.com</span>
+          <span>United States · Brazil</span>
         </div>
-    </section>
+      </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="logo">
-                        <span class="logo-icon">◆</span>
-                        <span class="logo-text">Mubb</span>
-                    </div>
-                    <p class="footer-tagline">Marketing Consulting Group</p>
-                    <p class="footer-description">
-                        Transforming data into exponential growth through AI and data science.
-                    </p>
-                </div>
-
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Services</h4>
-                        <ul>
-                            <li><a href="#services">AI-Powered Growth Marketing</a></li>
-                            <li><a href="#services">Data Engineering</a></li>
-                            <li><a href="#services">Customer Intelligence</a></li>
-                            <li><a href="#services">Performance Optimization</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Company</h4>
-                        <ul>
-                            <li><a href="#approach">Our Approach</a></li>
-                            <li><a href="#insights">Insights</a></li>
-                            <li><a href="#contact">Contact</a></li>
-                            <li><a href="https://www.linkedin.com/in/diogominucio" target="_blank">LinkedIn</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Contact</h4>
-                        <ul>
-                            <li>diogominucio@mubbgroup.com</li>
-                            <li>Arizona, USA</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Mubb Marketing Consulting Group. All rights reserved.</p>
-            </div>
+      <form id="leadForm" novalidate>
+        <div class="row2">
+          <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+          <label for="f-email">Work email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
         </div>
-    </footer>
+        <div class="row2">
+          <label for="f-site">Store URL<input id="f-site" name="site" placeholder="yourbrand.com"></label>
+          <label for="f-spend">Monthly ad spend
+            <select id="f-spend" name="spend">
+              <option value="">Select</option>
+              <option>Under $10k</option>
+              <option>$10k–$50k</option>
+              <option>$50k–$150k</option>
+              <option>$150k+</option>
+            </select>
+          </label>
+        </div>
+        <label for="f-rev">Annual online revenue
+          <select id="f-rev" name="revenue">
+            <option value="">Select</option>
+            <option>Under $1M</option>
+            <option>$1M–$5M</option>
+            <option>$5M–$20M</option>
+            <option>$20M–$50M</option>
+            <option>$50M+</option>
+          </select>
+        </label>
+        <label for="f-msg">What's the biggest thing holding growth back?<textarea id="f-msg" name="message"></textarea></label>
+        <button class="btn btn-primary" type="submit">Request a call</button>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        <p class="form-note">We reply within 1 business day. Your info stays with MUBB. <a href="privacy.html">Privacy policy</a></p>
+      </form>
+    </div>
+  </section>
+</main>
 
-    <script src="script.js"></script>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>MUBB GROUP</b><p style="margin-top: 10px; max-width: 32ch;">Move Up And Boost Your Business. Profit-first growth for DTC and Shopify brands.</p></div>
+      <div><h4>Services</h4><a href="#services">Growth Diagnostic</a><a href="#services">Paid Media &amp; Feed</a><a href="#services">Lifecycle &amp; CRM</a></div>
+      <div><h4>Company</h4><a href="#approach">Approach</a><a href="#how">How it works</a><a href="#fit">Who it's for</a></div>
+      <div><h4>Contact</h4><a href="#book">Book a call</a><span>diogominucio@mubbgroup.com</span><span>United States · Brazil</span></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 MUBB Group</span><span>English · Português</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Paste the Calendly event link here (https://calendly.com/...) to send leads straight to booking.
+  var CALENDLY_URL = '';
+  var CONTACT = 'diogominucio@mubbgroup.com';
+  document.getElementById('leadForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = document.getElementById('formMsg');
+    var name = document.getElementById('f-name').value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
+      msg.style.color = 'var(--bad)';
+      msg.textContent = 'Add your name and a valid email so we can reply.';
+      return;
+    }
+    var val = function (id) { return document.getElementById(id).value.trim(); };
+    msg.style.color = 'var(--good)';
+    if (CALENDLY_URL) {
+      msg.textContent = 'Opening the booking calendar…';
+      window.location.href = CALENDLY_URL + (CALENDLY_URL.indexOf('?') > -1 ? '&' : '?') +
+        'name=' + encodeURIComponent(name) + '&email=' + encodeURIComponent(email);
+      return;
+    }
+    var body = 'Name: ' + name + '\nEmail: ' + email + '\nStore: ' + val('f-site') +
+      '\nMonthly ad spend: ' + val('f-spend') + '\nAnnual online revenue: ' + val('f-rev') +
+      '\n\nBiggest thing holding growth back:\n' + val('f-msg');
+    msg.textContent = 'Opening your email app so you can send this to ' + CONTACT + '.';
+    window.location.href = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent('Growth call request: ' + name) +
+      '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+
 </body>
 </html>
