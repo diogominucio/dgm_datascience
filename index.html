@@ -238,6 +238,29 @@ footer { background: var(--deep); color: var(--deep-muted); padding-block: 48px 
 .foot-grid a { display: block; text-decoration: none; padding-block: 3px; }
 .foot-grid a:hover { color: var(--deep-ink); }
 .foot-bottom { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--deep-line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; }
+/* mobile fixes */
+body { overflow-x: clip; }
+.ops-grid > *, .hero-grid > *, .approach > *, .book-grid > *, .foot-grid > * { min-width: 0; }
+.contact span, .foot-grid span, .foot-grid p { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  section { padding-block: 56px; }
+  h1 { font-size: clamp(2.05rem, 9vw, 2.5rem); line-height: 1.08; }
+  h2 { font-size: clamp(1.6rem, 7vw, 1.85rem); }
+  .hero { padding-block: 44px 52px; }
+  .cta-row .btn { width: 100%; justify-content: center; }
+  .roster { padding: 18px; }
+  .offer, .fit > div, .ledger { padding: 20px; }
+  form { padding: 18px; }
+  .problem { padding-right: 0; }
+  .names { gap: 8px 20px; font-size: 1.02rem; }
+  .console { font-size: 0.74rem; padding: 14px; }
+  .faq summary { font-size: 1.05rem; padding-block: 4px; }
+  .foot-grid { grid-template-columns: 1fr; gap: 22px; }
+  .foot-grid a { padding-block: 8px; }
+  .foot-bottom { flex-direction: column; }
+  header.nav .btn-sm { padding: 9px 14px; }
+}
 </style>
 
 </head>
