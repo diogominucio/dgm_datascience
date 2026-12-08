@@ -147,6 +147,9 @@ header.nav .wrap { display: flex; align-items: center; justify-content: space-be
 .offer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 0.95rem; color: var(--muted); }
 .offer li { padding-left: 22px; position: relative; }
 .offer li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 2px; background: var(--accent); }
+.offer.soon { grid-column: 1 / -1; border: 1.5px dashed var(--accent); background: var(--accent-soft); display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px 40px; align-items: start; }
+@media (max-width: 960px) { .offer.soon { grid-template-columns: 1fr; } }
+.offer.soon .soon-cta { margin-top: 8px; }
 .price { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: 0.9rem; }
 /* approach */
 .approach { display: grid; grid-template-columns: 1fr 0.9fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
@@ -368,6 +371,21 @@ footer { background: var(--deep); color: var(--deep-muted); padding-block: 48px 
             <li>Holdout tests to prove what's incremental</li>
           </ul>
           <div class="price">Project fee, scoped on the call</div>
+        </article>
+
+        <article class="offer soon">
+          <div>
+            <div class="offer-top"><span class="terms">Pilot projects</span><span class="badge">Coming soon</span></div>
+            <h3 style="margin-top: 14px;">Owned AI for Marketing Teams</h3>
+            <p style="margin-top: 10px;">Turn each marketing function into a vertical, AI-run team on a stack you own, instead of renting it from the big AI labs.</p>
+            <a class="btn btn-primary btn-sm soon-cta" href="#book">Join the pilot list</a>
+          </div>
+          <ul>
+            <li>Structure your data and context: products, margins, customers, brand rules, past tests</li>
+            <li>Agents per function (paid media, CRM, analytics, creative briefs) with a person signing off</li>
+            <li>Open-source models running on your own cloud or hardware</li>
+            <li>Your data stays in your stack, with costs you control and no single-vendor lock-in</li>
+          </ul>
         </article>
       </div>
     </div>
