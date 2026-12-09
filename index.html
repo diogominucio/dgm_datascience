@@ -224,7 +224,8 @@ textarea { min-height: 92px; resize: vertical; }
 footer { background: var(--deep); color: var(--deep-muted); border-top: 1px solid var(--line); padding-block: 48px 32px; font-size: 0.9rem; }
 .foot-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 28px; }
 @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
-.foot-grid b { font-family: var(--f-display); color: var(--deep-ink); font-size: 1.3rem; letter-spacing: 0.05em; }
+.foot-grid b { font-family: var(--f-display); font-size: 1.3rem; letter-spacing: 0.05em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.foot-grid span { display: block; padding-block: 3px; }
 .foot-grid h4 { margin: 0 0 10px; font: 500 0.74rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--deep-ink); }
 .foot-grid a { display: block; text-decoration: none; padding-block: 3px; }
 .foot-grid a:hover { color: var(--deep-ink); }
